@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>TETRIS</h1>
+    </header>
+
+    <main class="game-wrapper">
+      <!-- Side panel left -->
+      <aside class="panel panel-left">
+        <div class="info-box">
+          <div class="label">SCORE</div>
+          <div class="value" id="score">0</div>
+        </div>
+        <div class="info-box">
+          <div class="label">BEST</div>
+          <div class="value" id="best">0</div>
+        </div>
+        <div class="info-box">
+          <div class="label">LEVEL</div>
+          <div class="value" id="level">1</div>
+        </div>
+        <div class="info-box">
+          <div class="label">LINES</div>
+          <div class="value" id="lines">0</div>
+        </div>
+      </aside>
+
+      <!-- Game board -->
+      <div class="board-container">
+        <canvas id="board" width="300" height="600"></canvas>
+        <!-- Overlay screens -->
+        <div class="overlay" id="overlay-start">
+          <div class="overlay-content">
+            <div class="overlay-title">TETRIS</div>
+            <div class="overlay-sub">Press SPACE or tap to start</div>
+            <div class="controls-hint">
+              <div>← → Move</div>
+              <div>↑ / Z Rotate</div>
+              <div>↓ Soft drop</div>
+              <div>Space Hard drop</div>
+              <div>P Pause</div>
+            </div>
+          </div>
+        </div>
+        <div class="overlay hidden" id="overlay-pause">
+          <div class="overlay-content">
+            <div class="overlay-title">PAUSED</div>
+            <div class="overlay-sub">Press P to resume</div>
+          </div>
+        </div>
+        <div class="overlay hidden" id="overlay-gameover">
+          <div class="overlay-content">
+            <div class="overlay-title">GAME OVER</div>
+            <div class="overlay-score" id="final-score"></div>
+            <div class="overlay-sub">Press SPACE or tap to retry</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side panel right -->
+      <aside class="panel panel-right">
+        <div class="info-box">
+          <div class="label">NEXT</div>
+          <canvas id="next-canvas" width="120" height="120"></canvas>
+        </div>
+        <div class="info-box">
+          <div class="label">HOLD</div>
+          <canvas id="hold-canvas" width="120" height="120"></canvas>
+        </div>
+        <div class="btn-group">
+          <button id="btn-start" class="btn">START</button>
+          <button id="btn-pause" class="btn">PAUSE</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Mobile touch controls -->
+    <div class="touch-controls">
+      <div class="touch-row">
+        <button class="touch-btn" id="btn-rotate">↑</button>
+      </div>
+      <div class="touch-row">
+        <button class="touch-btn" id="btn-left">←</button>
+        <button class="touch-btn" id="btn-down">↓</button>
+        <button class="touch-btn" id="btn-right">→</button>
+      </div>
+      <div class="touch-row">
+        <button class="touch-btn wide" id="btn-drop">SPACE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>
